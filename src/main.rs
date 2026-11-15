@@ -1,6 +1,6 @@
 slint::include_modules!();
 
-fn run() -> Result<(), Box<dyn std::error::Error>> {
+fn run() -> Result<(), slint::PlatformError> {
     let ui = Counter::new()?;
     ui.run()?;
     Ok(())
