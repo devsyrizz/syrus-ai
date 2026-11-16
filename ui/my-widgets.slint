@@ -1,0 +1,40 @@
+export component CustomButton inherits Rectangle {
+    in-out property <string> text: "Click Me";
+    callback clicked;
+
+    width: 100px;
+    height: 30px;
+    background: blue;
+    border-radius: 5px;
+
+    Text {
+        text: root.text;
+        color: white;
+    }
+
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component CustomPromptInput inherits Rectangle {
+    in-out property <string> text;
+    callback accepted(string);
+
+    background: #2D2D2D;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: #444444;
+    height: 40px;
+
+    // Use the primitive TextInput, not the std-widget LineEdit
+    TextInput {
+        x: 15px;
+        width: parent.width - 30px;
+        vertical-alignment: center;
+        text <=> root.text;
+        color: white;
+
+        accepted => { root.accepted(self.text); }
+    }
+}
