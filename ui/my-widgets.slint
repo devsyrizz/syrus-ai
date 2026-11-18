@@ -1,40 +1,180 @@
+import { Theme } from "theme.slint";
+
 export component CustomButton inherits Rectangle {
     in-out property <string> text: "Click Me";
+    in property <bool> primary: true;
+    in property <bool> enabled: true;
     callback clicked;
 
-    width: 100px;
-    height: 30px;
-    background: blue;
-    border-radius: 5px;
+    width: 120px;
+    height: 40px;
+    background: enabled ? (touch-area.has-hover ? Theme.surface-hover : Theme.surface) : Theme.surface-disabled;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: enabled ? Theme.border-hover : Theme.border-subtle;
 
     Text {
         text: root.text;
-        color: white;
+        color: enabled ? Theme.text-primary : Theme.text-disabled;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-size: 14px;
+        font-weight: 600;
     }
 
-    TouchArea {
+    touch-area := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component CustomIconButton inherits Rectangle {
+    in property <string> icon: "+";
+    in property <bool> enabled: true;
+    callback clicked;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: touch-area.has-hover ? Theme.surface-hover : transparent;
+
+    Text {
+        text: root.icon;
+        color: root.enabled ? Theme.text-secondary : Theme.text-disabled;
+        font-size: 18px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    touch-area := TouchArea {
+        enabled: root.enabled;
         clicked => { root.clicked(); }
     }
 }
 
 export component CustomPromptInput inherits Rectangle {
     in-out property <string> text;
+    in property <string> placeholder: "Ask Syrus anything...";
     callback accepted(string);
 
-    background: #2D2D2D;
-    border-radius: 8px;
+    background: Theme.surface-raised;
+    border-radius: 16px;
     border-width: 1px;
-    border-color: #444444;
-    height: 40px;
+    border-color: touch-area.has-hover ? Theme.border-hover : Theme.border;
+    height: 58px;
 
-    // Use the primitive TextInput, not the std-widget LineEdit
-    TextInput {
-        x: 15px;
-        width: parent.width - 30px;
+    Text {
+        x: 18px;
+        y: 0;
+        width: parent.width - 36px;
+        height: parent.height;
+        text: root.placeholder;
+        color: Theme.text-placeholder;
+        vertical-alignment: center;
+        visible: root.text == "";
+    }
+
+    input := TextInput {
+        x: 18px;
+        y: 0;
+        width: parent.width - 36px;
+        height: parent.height;
         vertical-alignment: center;
         text <=> root.text;
-        color: white;
+        color: Theme.text-primary;
+        font-size: 14px;
 
         accepted => { root.accepted(self.text); }
+    }
+
+    touch-area := TouchArea {
+        clicked => { input.focus(); }
+    }
+}
+
+export component CustomNavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> icon;
+    in property <bool> selected: false;
+    callback clicked;
+
+    height: 46px;
+    border-radius: 11px;
+    border-width: 1px;
+    border-color: selected ? Theme.border : transparent;
+    background: selected ? Theme.surface-raised : (touch-area.has-hover ? Theme.surface : transparent);
+
+    HorizontalLayout {
+        x: 12px;
+        width: parent.width - 24px;
+        spacing: 10px;
+
+        Text {
+            width: 22px;
+            text: root.icon;
+            color: root.selected ? Theme.text-primary : Theme.text-muted;
+            font-size: 16px;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: root.label;
+            color: root.selected ? Theme.text-primary : Theme.text-secondary;
+            font-size: 14px;
+            font-weight: root.selected ? 600 : 400;
+            vertical-alignment: center;
+        }
+    }
+
+    touch-area := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component ChatMessage inherits Rectangle {
+    in property <string> text;
+    in property <bool> assistant: true;
+
+    height: 72px;
+
+    HorizontalLayout {
+        width: parent.width;
+        alignment: assistant ? start : end;
+
+        Rectangle {
+            width: min(parent.width - 48px, 620px);
+            background: assistant ? Theme.chat-assistant : Theme.chat-user;
+            border-radius: 14px;
+
+            Text {
+                x: 16px;
+                y: 12px;
+                width: parent.width - 32px;
+                height: parent.height - 24px;
+                text: root.text;
+                color: Theme.text-primary;
+                wrap: word-wrap;
+                font-size: 14px;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+export component StatusBadge inherits Rectangle {
+    in property <string> text: "Ready";
+
+    height: 28px;
+    width: badge-text.preferred-width + 24px;
+    background: Theme.surface;
+
+    badge-text := Text {
+        text: root.text;
+        color: Theme.text-primary;
+        font-size: 12px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
     }
 }

@@ -1,0 +1,63 @@
+import { Theme } from "../theme.slint";
+
+export component AgentsPage inherits Rectangle {
+    background: Theme.window-background;
+
+    VerticalLayout {
+        padding: 28px;
+        spacing: 16px;
+
+        Text {
+            text: "Your agents";
+            color: Theme.text-primary;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "Create specialized assistants for focused tasks.";
+            color: Theme.text-muted;
+            font-size: 13px;
+        }
+
+        HorizontalLayout {
+            spacing: 12px;
+
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 150px;
+                border-radius: 14px;
+                background: card-one.has-hover ? Theme.surface-hover : Theme.surface-raised;
+                border-width: 1px;
+                border-color: Theme.border;
+
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 8px;
+                    Text { text: "Research Agent"; color: Theme.text-primary; font-size: 14px; font-weight: 700; }
+                    Text { text: "Find, summarize, and compare information."; color: Theme.text-muted; font-size: 12px; }
+                    Text { text: "Ready  •  0 tools"; color: Theme.text-secondary; font-size: 11px; }
+                }
+                card-one := TouchArea {}
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 150px;
+                border-radius: 14px;
+                background: card-two.has-hover ? Theme.surface-hover : Theme.surface-raised;
+                border-width: 1px;
+                border-color: Theme.border;
+
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 8px;
+                    Text { text: "Planning Agent"; color: Theme.text-primary; font-size: 14px; font-weight: 700; }
+                    Text { text: "Break goals into focused action plans."; color: Theme.text-muted; font-size: 12px; }
+                    Text { text: "Ready  •  0 tools"; color: Theme.text-secondary; font-size: 11px; }
+                }
+                card-two := TouchArea {}
+            }
+        }
+    }
+}

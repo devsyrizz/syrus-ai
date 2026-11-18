@@ -1,0 +1,141 @@
+import { Theme } from "../theme.slint";
+
+export component SettingsPage inherits Rectangle {
+    callback close-requested;
+
+    background: Theme.window-background;
+
+    HorizontalLayout {
+        padding: 24px;
+        spacing: 16px;
+
+        Rectangle {
+            width: 180px;
+            background: Theme.sidebar-background;
+            border-radius: 12px;
+
+            VerticalLayout {
+                padding: 12px;
+                spacing: 6px;
+
+                Rectangle {
+                    height: 42px;
+                    border-radius: 8px;
+                    background: Theme.surface-selected;
+                    Text {
+                        x: 12px;
+                        text: "General";
+                        color: Theme.text-primary;
+                        vertical-alignment: center;
+                        font-size: 14px;
+                    }
+                }
+
+                Rectangle {
+                    height: 42px;
+                    border-radius: 8px;
+                    background: transparent;
+                    Text {
+                        x: 12px;
+                        text: "Appearance";
+                        color: Theme.text-secondary;
+                        vertical-alignment: center;
+                        font-size: 14px;
+                    }
+                }
+
+                Rectangle {
+                    height: 42px;
+                    border-radius: 8px;
+                    background: transparent;
+                    Text {
+                        x: 12px;
+                        text: "About";
+                        color: Theme.text-secondary;
+                        vertical-alignment: center;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+            background: Theme.surface;
+            border-radius: 12px;
+
+            VerticalLayout {
+                padding: 20px;
+                spacing: 18px;
+
+                Text {
+                    text: "General";
+                    color: Theme.text-primary;
+                    font-size: 16px;
+                    font-weight: 700;
+                }
+
+                Rectangle {
+                    height: 1px;
+                    background: Theme.border;
+                }
+
+                HorizontalLayout {
+                    height: 44px;
+                    spacing: 12px;
+                    Text {
+                        text: "Start with system";
+                        color: Theme.text-primary;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Rectangle {
+                        width: 44px;
+                        height: 24px;
+                        border-radius: 12px;
+                        background: Theme.surface-muted;
+                        Rectangle {
+                            x: 22px;
+                            y: 3px;
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 9px;
+                            background: Theme.text-primary;
+                        }
+                    }
+                }
+
+                HorizontalLayout {
+                    height: 44px;
+                    spacing: 12px;
+                    Text {
+                        text: "Send with Enter";
+                        color: Theme.text-primary;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Rectangle {
+                        width: 44px;
+                        height: 24px;
+                        border-radius: 12px;
+                        background: Theme.surface-muted;
+                        Rectangle {
+                            x: 22px;
+                            y: 3px;
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 9px;
+                            background: Theme.text-primary;
+                        }
+                    }
+                }
+
+                Text {
+                    text: "Theme: Dark";
+                    color: Theme.text-muted;
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+}

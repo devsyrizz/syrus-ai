@@ -1,0 +1,58 @@
+import { Theme } from "../theme.slint";
+
+export component ProjectsPage inherits Rectangle {
+    background: Theme.window-background;
+
+    VerticalLayout {
+        padding: 28px;
+        spacing: 16px;
+
+        Text {
+            text: "Projects";
+            color: Theme.text-primary;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "Keep conversations, files, and tasks organized in one place.";
+            color: Theme.text-muted;
+            font-size: 13px;
+        }
+
+        Rectangle {
+            height: 180px;
+            border-radius: 14px;
+            background: Theme.surface-raised;
+            border-width: 1px;
+            border-color: Theme.border;
+
+            VerticalLayout {
+                alignment: center;
+                spacing: 8px;
+
+                Text {
+                    text: "+";
+                    color: Theme.text-primary;
+                    font-size: 28px;
+                    horizontal-alignment: center;
+                }
+
+                Text {
+                    text: "Create your first project";
+                    color: Theme.text-primary;
+                    font-size: 14px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+
+                Text {
+                    text: "Bring related chats and tasks together";
+                    color: Theme.text-muted;
+                    font-size: 12px;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+}

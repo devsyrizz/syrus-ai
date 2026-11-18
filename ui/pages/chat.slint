@@ -1,0 +1,149 @@
+import { Theme } from "../theme.slint";
+import { CustomPromptInput, CustomIconButton, ChatMessage } from "../my-widgets.slint";
+
+export component ChatPage inherits Rectangle {
+    in-out property <string> draft: "";
+
+    background: Theme.window-background;
+
+    VerticalLayout {
+        Rectangle {
+            vertical-stretch: 1;
+
+            VerticalLayout {
+                padding: 28px;
+                spacing: 18px;
+
+                Rectangle {
+                    height: 96px;
+
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 6px;
+
+                        Text {
+                            text: "Good evening";
+                            color: Theme.text-muted;
+                            font-size: 13px;
+                            horizontal-alignment: center;
+                        }
+
+                        Text {
+                            text: "How can I help you today?";
+                            color: Theme.text-primary;
+                            font-size: 24px;
+                            font-weight: 700;
+                            horizontal-alignment: center;
+                        }
+                    }
+                }
+
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: center;
+
+                    Rectangle {
+                        width: 238px;
+                        height: 72px;
+                        border-radius: 12px;
+                        background: prompt-one.has-hover ? Theme.surface-hover : Theme.surface-raised;
+                        border-width: 1px;
+                        border-color: Theme.border;
+
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 4px;
+                            Text { text: "Plan a project"; color: Theme.text-primary; font-size: 13px; font-weight: 600; }
+                            Text { text: "Turn goals into clear tasks"; color: Theme.text-muted; font-size: 11px; }
+                        }
+                        prompt-one := TouchArea {}
+                    }
+
+                    Rectangle {
+                        width: 238px;
+                        height: 72px;
+                        border-radius: 12px;
+                        background: prompt-two.has-hover ? Theme.surface-hover : Theme.surface-raised;
+                        border-width: 1px;
+                        border-color: Theme.border;
+
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 4px;
+                            Text { text: "Review a document"; color: Theme.text-primary; font-size: 13px; font-weight: 600; }
+                            Text { text: "Summarize or improve text"; color: Theme.text-muted; font-size: 11px; }
+                        }
+                        prompt-two := TouchArea {}
+                    }
+
+                    Rectangle {
+                        width: 238px;
+                        height: 72px;
+                        border-radius: 12px;
+                        background: prompt-three.has-hover ? Theme.surface-hover : Theme.surface-raised;
+                        border-width: 1px;
+                        border-color: Theme.border;
+
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 4px;
+                            Text { text: "Automate a workflow"; color: Theme.text-primary; font-size: 13px; font-weight: 600; }
+                            Text { text: "Design repeatable steps"; color: Theme.text-muted; font-size: 11px; }
+                        }
+                        prompt-three := TouchArea {}
+                    }
+                }
+
+                ChatMessage {
+                    width: 720px;
+                    text: "Hi! I’m Syrus. Tell me what you’re working on, and we’ll figure out the best next step.";
+                    assistant: true;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 104px;
+            background: Theme.composer-background;
+
+            VerticalLayout {
+                padding-left: 32px;
+                padding-right: 32px;
+                padding-top: 10px;
+                padding-bottom: 18px;
+
+                HorizontalLayout {
+                    spacing: 10px;
+
+                    CustomPromptInput {
+                        text <=> root.draft;
+                        placeholder: "Message Syrus...";
+                        accepted(text) => { root.draft = ""; }
+                        horizontal-stretch: 1;
+                        height: 58px;
+                    }
+
+                    CustomIconButton {
+                        icon: "↑";
+                        enabled: root.draft != "";
+                        width: 58px;
+                        height: 58px;
+                        background: root.draft != "" ? Theme.accent : Theme.surface-raised;
+                    }
+
+                    Text {
+                        width: 0px;
+                        text: "";
+                    }
+                }
+
+                Text {
+                    text: "Syrus can make mistakes. Review important information.";
+                    color: Theme.text-disabled;
+                    font-size: 10px;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+}
